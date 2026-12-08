@@ -1,0 +1,1060 @@
+/* ================================================================
+   ZERO TO LIVE PORTFOLIO - style.css (the design file)
+   ================================================================
+
+   WHAT THIS FILE DOES
+   index.html holds your words. This file decides how they LOOK:
+   colors, spacing, fonts, and how the page fits on phones.
+
+   DO I NEED TO EDIT IT?
+   Only PART 1 (your colors). Everything from PART 2 down is the
+   "design engine": it already works on phones, tablets, and
+   laptops, in light and dark mode. You can safely ignore it.
+
+   FILE MAP
+   PART 1   Your colors ......................... EDIT HERE
+   PART 2   Light and dark themes, fonts ........ optional
+   PART 3   Basics (applies to the whole page)
+   PART 4   Top navigation bar
+   PART 5   Hero (name, headline, quick facts card)
+   PART 6   Buttons
+   PART 7   Section headings (01, 02, 03...)
+   PART 8   About me
+   PART 9   Skills
+   PART 10  Featured work cards
+   PART 11  Volunteering cards
+   PART 12  Education & experience timeline
+   PART 13  Contact
+   PART 14  Footer
+   PART 15  Animations
+   PART 16  Phone and tablet adjustments
+
+   HOW TO READ CSS (if you are curious)
+       .card {                 <- which part of the page (class="card")
+         padding: 1.6rem;      <- property: value;
+       }
+   ================================================================ */
+
+
+/* ================================================================
+   PART 1: YOUR COLORS (EDIT HERE)
+   ----------------------------------------------------------------
+   --accent    main color: buttons, links, section numbers
+   --accent-2  second color: glows, gradients, highlights
+
+   Pick a ready-made pair below and copy both codes into the two
+   lines inside :root, or make your own at any "color picker"
+   website (search "color picker" on Google).
+
+     Lake Hawassa (default) :  #4f46e5   #06b6d4
+     Coffee Ceremony        :  #b45309   #f59e0b
+     Green Highlands        :  #15803d   #84cc16
+     Sunset                 :  #db2777   #f97316
+     Night Lab              :  #7c3aed   #22d3ee
+     Classic Navy           :  #1e40af   #64748b
+     Medical Teal           :  #0f766e   #14b8a6
+
+   Tip: also copy your --accent code into the "theme-color" line
+   in index.html, so the phone browser bar matches your site.
+   ================================================================ */
+:root {
+  --accent: #4f46e5;
+  --accent-2: #06b6d4;
+}
+
+
+/* ================================================================
+   PART 2: LIGHT AND DARK THEMES, FONTS (optional)
+   ----------------------------------------------------------------
+   The site switches to the dark colors automatically when the
+   visitor's phone or laptop is in dark mode.
+   The font list uses fonts already installed on devices, so
+   nothing is downloaded, and Amharic (Ge'ez) text displays correctly.
+   ================================================================ */
+:root {
+  /* Light theme */
+  --bg: #f6f7fb;          /* page background */
+  --surface: #ffffff;     /* card background */
+  --text: #161a2b;        /* main text */
+  --muted: #555b70;       /* secondary text */
+  --border: #e3e6ef;      /* thin lines around cards */
+  --shadow: 0 12px 32px -14px rgba(22, 26, 43, 0.22);
+
+  /* Readable versions of your accent colors for text (automatic).
+     These plain values are the fallback for older browsers.
+     Newer browsers replace them with mixed shades in the
+     @supports block just below. */
+  --accent-text: var(--accent);
+  --accent-2-text: var(--accent);
+  --badge-text: #92400e;
+
+  /* Soft tints of your accent (automatic). Plain fallbacks first;
+     newer browsers swap in tinted versions in the @supports block below. */
+  --header-bg: var(--bg);           /* top bar */
+  --accent-soft: var(--bg);         /* section number badges */
+  --icon-bg: var(--bg);             /* emoji boxes */
+  --ring: var(--border);            /* ring around the avatar */
+  --chip-bg: var(--bg);             /* skill bubbles */
+  --chip-border: var(--border);
+  --impact-bg: var(--bg);           /* volunteering impact line */
+  --card-hover-border: var(--accent-text);
+
+  --radius: 18px;         /* how rounded the card corners are */
+  --max-width: 1080px;    /* how wide the page gets on big screens */
+  --header-height: 64px;
+
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans",
+          "Noto Sans Ethiopic", "Ebrima", "Nyala", sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0f1e;
+    --surface: #141a2e;
+    --text: #e8eaf3;
+    --muted: #a3a9bf;
+    --border: #262d47;
+    --shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.7);
+    /* Fallback for older browsers: the second color is the lighter
+       one in every palette above, so it stays readable on dark backgrounds */
+    --accent-text: var(--accent-2);
+    --accent-2-text: var(--accent-2);
+    --badge-text: #fbbf24;
+  }
+}
+
+/* Mixed text shades for browsers that support color-mix() (2023 and newer).
+   Older lab browsers skip this block and keep the plain fallbacks above.
+   (Why not just write a plain line first, then the color-mix() line?
+   Because any line that contains var(...) is not checked until the page
+   is drawn, so an old browser keeps the broken second line and shows
+   nothing. @supports is the reliable way.)
+   The background glows, dotted pattern, and text-highlight color
+   also use color-mix(). They are only decoration: on old browsers
+   they simply don't appear, and nothing else breaks. */
+@supports (color: color-mix(in srgb, red, blue)) {
+  :root {
+    --accent-2-text: color-mix(in srgb, var(--accent-2) 62%, black);
+
+    --header-bg: color-mix(in srgb, var(--bg) 80%, transparent);
+    --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+    --icon-bg: linear-gradient(135deg,
+      color-mix(in srgb, var(--accent) 16%, transparent),
+      color-mix(in srgb, var(--accent-2) 16%, transparent));
+    --ring: color-mix(in srgb, var(--accent) 14%, transparent);
+    --chip-bg: color-mix(in srgb, var(--accent) 9%, var(--surface));
+    --chip-border: color-mix(in srgb, var(--accent) 28%, transparent);
+    --impact-bg: color-mix(in srgb, var(--accent) 8%, var(--surface));
+    --card-hover-border: color-mix(in srgb, var(--accent) 45%, var(--border));
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --accent-text: color-mix(in srgb, var(--accent) 55%, white);
+      --accent-2-text: color-mix(in srgb, var(--accent-2) 70%, white);
+    }
+  }
+}
+
+
+/* ================================================================
+   PART 3: BASICS (applies to the whole page)
+   ================================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+  overflow-wrap: break-word;   /* long emails and links wrap instead of overflowing on phones */
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5em; letter-spacing: -0.02em; }
+p { margin: 0 0 1em; }
+a { color: var(--accent-text); }
+img { max-width: 100%; display: block; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+
+/* Visible outline for people who navigate with a keyboard */
+:focus-visible {
+  outline: 3px solid var(--accent-2);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Keeps content centered with space on the sides */
+.container {
+  width: min(100% - 2.5rem, var(--max-width));
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  transition: top 0.2s;
+}
+.skip-link:focus { top: 1rem; }
+
+
+/* ================================================================
+   PART 4: TOP NAVIGATION BAR
+   ================================================================ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--header-bg);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: var(--header-height);
+}
+
+.brand {
+  flex-shrink: 0;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  text-decoration: none;
+}
+.brand-dot { color: var(--accent-2); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 0.8rem;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s, background 0.2s;
+}
+.nav-links a:hover { color: var(--text); background: var(--surface); }
+
+.nav-links .nav-cta,
+.nav-links .nav-cta:hover { color: #fff; background: var(--accent); }
+
+/* "Menu" button: hidden on laptops, shown on phones (see PART 16) */
+.menu-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+/* The three-line "hamburger" icon, which turns into an X when open */
+.menu-icon,
+.menu-icon::before,
+.menu-icon::after {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.25s, opacity 0.2s;
+}
+.menu-icon { position: relative; }
+.menu-icon::before,
+.menu-icon::after { content: ""; position: absolute; left: 0; }
+.menu-icon::before { top: -6px; }
+.menu-icon::after { top: 6px; }
+
+.menu-open .menu-icon { background: transparent; }
+.menu-open .menu-icon::before { transform: translateY(6px) rotate(45deg); }
+.menu-open .menu-icon::after { transform: translateY(-6px) rotate(-45deg); }
+
+
+/* ================================================================
+   PART 5: HERO (name, headline, quick facts card)
+   ================================================================ */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(3rem, 8vw, 6.5rem) 0 clamp(2.5rem, 6vw, 5rem);
+}
+
+/* Soft colored glows in the background */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(40rem 28rem at 5% 0%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 70%),
+    radial-gradient(36rem 26rem at 95% 35%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 70%);
+}
+
+/* Dotted grid pattern that fades out */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(color-mix(in srgb, var(--text) 16%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 20%, transparent 85%);
+  mask-image: linear-gradient(to bottom, #000 20%, transparent 85%);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+/* "Open to internships" badge */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0.4rem 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.status-dot {
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+.hero h1 {
+  margin: 1rem 0;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+/* Your name in gradient color */
+.highlight { color: var(--accent-text); }
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) and (color: color-mix(in srgb, red, blue)) {
+  .highlight {
+    background: linear-gradient(100deg, var(--accent-text), var(--accent-2-text));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.tagline {
+  max-width: 36ch;
+  color: var(--muted);
+  font-size: clamp(1.08rem, 2vw, 1.3rem);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+/* Quick facts card */
+.profile-card {
+  position: relative;
+  overflow: hidden;
+  padding: 1.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+/* Gradient strip along the card's top edge */
+.profile-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+/* Initials circle (or photo) */
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  margin-bottom: 1.4rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 0 6px var(--ring);
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 800;
+  object-fit: cover;
+}
+
+.facts { display: grid; gap: 0.85rem; margin: 0; }
+
+.facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px dashed var(--border);
+}
+.facts div:last-child { padding-bottom: 0; border-bottom: none; }
+
+.facts dt { flex-shrink: 0; color: var(--muted); font-size: 0.92rem; }
+.facts dd { margin: 0; font-weight: 650; text-align: right; }
+
+
+/* ================================================================
+   PART 6: BUTTONS
+   ================================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;              /* comfortable size for fingers on phones */
+  padding: 0 1.4rem;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-weight: 650;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 10px 24px -10px var(--accent);
+}
+
+.btn-ghost {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+
+/* ================================================================
+   PART 7: SECTION HEADINGS (01, 02, 03...)
+   ================================================================ */
+.section {
+  padding: clamp(2.75rem, 7vw, 5rem) 0;
+  scroll-margin-top: calc(var(--header-height) + 8px);  /* stops the top bar covering headings */
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 2rem;
+}
+
+.section-num {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.section h2 {
+  margin: 0;
+  font-size: clamp(1.65rem, 3.5vw, 2.4rem);
+  font-weight: 800;
+}
+
+/* Shared style for emoji boxes on cards */
+.card-icon,
+.focus-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--icon-bg);
+  font-size: 1.45rem;
+}
+
+
+/* ================================================================
+   PART 8: ABOUT ME
+   ================================================================ */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.lead { font-size: 1.15rem; }
+
+.focus-list { display: grid; gap: 0.9rem; }
+
+.focus-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.focus-item h3 { margin: 0 0 0.15rem; font-size: 1rem; }
+.focus-item p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+
+/* ================================================================
+   PART 9: SKILLS
+   ================================================================ */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1.5rem;
+}
+
+.skill-group {
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.skill-group h3 {
+  margin-bottom: 1rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+.chips li {
+  padding: 0.5rem 0.95rem;
+  border: 1px solid var(--chip-border);
+  border-radius: 999px;
+  background: var(--chip-bg);
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+
+/* ================================================================
+   PART 10: FEATURED WORK CARDS
+   ================================================================ */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.card-meta {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.card h3 { font-size: 1.2rem; }
+.card p { color: var(--muted); }
+
+/* Small skill labels at the bottom of a card */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.25rem 0 1.4rem;
+}
+.tags li {
+  padding: 0.22rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  margin-top: auto;
+  font-weight: 700;
+  text-decoration: none;
+}
+.card-link span { transition: transform 0.2s; }
+
+/* "In progress" card */
+.card-progress { border-style: dashed; }
+
+.badge {
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.16);
+  color: var(--badge-text);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+
+/* ================================================================
+   PART 11: VOLUNTEERING CARDS
+   ================================================================ */
+.volunteer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1.5rem;
+}
+
+.volunteer-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+
+.volunteer-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.volunteer-head h3 { margin: 0 0 0.2rem; font-size: 1.1rem; }
+
+.org {
+  margin: 0 0 0.45rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Small date pill under the organization name */
+.when {
+  display: inline-block;
+  margin: 0;
+  padding: 0.12rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.volunteer-card > p { color: var(--muted); }
+
+/* The impact line with a big number */
+.volunteer-card > .impact {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: auto 0 0;
+  padding: 0.8rem 1rem;
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  background: var(--impact-bg);
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.impact strong {
+  color: var(--accent-text);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+
+/* ================================================================
+   PART 12: EDUCATION & EXPERIENCE TIMELINE
+   ================================================================ */
+.timeline {
+  position: relative;
+  margin-left: 0.5rem;
+  padding-left: 2rem;
+  border-left: 2px solid var(--border);
+}
+
+.timeline li { position: relative; padding-bottom: 2.2rem; }
+.timeline li:last-child { padding-bottom: 0; }
+
+/* The circle on the line */
+.timeline li::before {
+  content: "";
+  position: absolute;
+  top: 0.3rem;
+  left: calc(-2rem - 8px);
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 0 0 4px var(--bg);
+}
+
+.timeline-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.timeline-date {
+  color: var(--accent-text);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.timeline-type {
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.timeline h3 { margin: 0.35rem 0 0.3rem; font-size: 1.1rem; }
+.timeline p { margin: 0; color: var(--muted); }
+
+
+/* ================================================================
+   PART 13: CONTACT
+   ================================================================ */
+.contact-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(2.25rem, 6vw, 4rem) clamp(1.25rem, 5vw, 4rem);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  background: var(--surface);
+  text-align: center;
+}
+
+.contact-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(30rem 18rem at 0% 0%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%),
+    radial-gradient(30rem 18rem at 100% 100%, color-mix(in srgb, var(--accent-2) 18%, transparent), transparent 70%);
+}
+
+.contact-card h2 { margin: 0.9rem 0 1rem; }
+
+.contact-card p {
+  max-width: 52ch;
+  margin: 0 auto 2rem;
+  color: var(--muted);
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+
+/* ================================================================
+   PART 14: FOOTER
+   ================================================================ */
+.footer {
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.footer p { margin: 0; }
+.footer a { color: var(--muted); font-weight: 600; text-decoration: none; }
+.footer a:hover { color: var(--accent-text); }
+
+
+/* ================================================================
+   PART 15: ANIMATIONS
+   Hover effects only run on devices with a mouse, and all motion
+   turns off for visitors who choose "reduce motion" on their device.
+   ================================================================ */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55); }
+  70%  { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-text > * { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .hero-text > :nth-child(2) { animation-delay: 0.08s; }
+  .hero-text > :nth-child(3) { animation-delay: 0.16s; }
+  .hero-text > :nth-child(4) { animation-delay: 0.24s; }
+  .profile-card { animation: rise 0.8s 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .status-dot { animation: pulse 2s infinite; }
+}
+
+@media (hover: hover) {
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary:hover { box-shadow: 0 14px 28px -10px var(--accent); }
+  .btn-ghost:hover { border-color: var(--accent-text); }
+  .nav-links .nav-cta:hover { filter: brightness(1.12); }
+  .chips li:hover { transform: translateY(-2px); border-color: var(--accent-text); }
+  .card:hover,
+  .volunteer-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--card-hover-border);
+    box-shadow: var(--shadow);
+  }
+  .card-link:hover span { transform: translateX(4px); }
+}
+
+
+/* ================================================================
+   PART 16: PHONE AND TABLET ADJUSTMENTS
+   "max-width: 860px" means "apply these rules on screens 860px
+   wide or smaller". Rules lower down win over rules higher up.
+   ================================================================ */
+
+/* ---------- Tablets and phones (860px and smaller) ---------- */
+@media (max-width: 860px) {
+  /* Stack the two columns on top of each other */
+  .hero-grid,
+  .about-grid { grid-template-columns: 1fr; }
+
+  /* Quick facts card becomes compact: small avatar + 2x2 fact tiles */
+  .profile-card { max-width: 520px; padding: 1.25rem; }
+
+  .avatar {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+    box-shadow: 0 0 0 4px var(--ring);
+  }
+
+  .facts { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+
+  .facts div,
+  .facts div:last-child {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0.15rem;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg);
+  }
+
+  .facts dt {
+    font-size: 0.72rem;
+    font-weight: 650;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .facts dd { font-size: 0.95rem; line-height: 1.35; text-align: left; }
+}
+
+/* ---------- Phones (760px and smaller): dropdown menu ---------- */
+@media (max-width: 760px) {
+  .menu-toggle { display: inline-flex; }
+
+  /* The menu panel, hidden until "Menu" is tapped */
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+    padding: 0.75rem 1.25rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+
+  .menu-open .nav-links { display: flex; }
+
+  .nav-links a {
+    min-height: 48px;
+    padding: 0 1rem;
+    border-radius: 12px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .nav-links a:not(.nav-cta) { border-bottom: 1px solid var(--border); border-radius: 0; }
+
+  .nav-links .nav-cta {
+    justify-content: center;
+    margin-top: 0.6rem;
+    border-radius: 12px;
+  }
+}
+
+/* ---------- Small phones (480px and smaller) ---------- */
+@media (max-width: 480px) {
+  body { font-size: 1rem; line-height: 1.6; }
+
+  .container { width: min(100% - 2rem, var(--max-width)); }
+
+  /* Hero: tighter spacing, two buttons side by side */
+  .hero { padding: 2rem 0 2.25rem; }
+  .status { font-size: 0.8rem; padding: 0.35rem 0.8rem; }
+  .hero h1 { margin: 0.85rem 0 0.75rem; font-size: 2.15rem; }
+  .tagline { font-size: 1.05rem; }
+  .hero-actions { margin-top: 1.4rem; gap: 0.6rem; }
+  .hero-actions .btn { flex: 1 1 0; min-width: 0; padding: 0 0.75rem; }
+
+  /* Sections: less empty space between them */
+  .section { padding: 2.25rem 0; }
+  .section-head { align-items: baseline; gap: 0.7rem; margin-bottom: 1.25rem; }
+  .section h2 { font-size: 1.6rem; }
+  .lead { font-size: 1.05rem; }
+
+  /* Cards: slimmer padding and smaller icons */
+  .card,
+  .volunteer-card,
+  .skill-group { padding: 1.15rem; }
+
+  .focus-item { padding: 0.85rem 1rem; }
+
+  .card-icon,
+  .focus-icon { width: 40px; height: 40px; border-radius: 12px; font-size: 1.2rem; }
+
+  .card-top { margin-bottom: 0.85rem; }
+  .card h3 { font-size: 1.1rem; }
+  .card p,
+  .volunteer-card > p { font-size: 0.97rem; }
+  .tags { margin-bottom: 0.75rem; }
+
+  .volunteer-head { gap: 0.85rem; margin-bottom: 0.85rem; }
+  .volunteer-head h3 { font-size: 1.05rem; }
+  .impact strong { font-size: 1.3rem; }
+
+  .projects-grid,
+  .volunteer-grid,
+  .skills-grid { gap: 1rem; }
+
+  .chips { gap: 0.45rem; }
+  .chips li { padding: 0.4rem 0.8rem; font-size: 0.88rem; }
+
+  /* Timeline: closer to the edge */
+  .timeline { padding-left: 1.4rem; }
+  .timeline li { padding-bottom: 1.6rem; }
+  .timeline li::before { left: calc(-1.4rem - 8px); }
+
+  /* Contact: Email full width, other buttons share a row */
+  .contact-card { padding: 1.75rem 1.15rem; border-radius: 22px; }
+  .contact-card p { margin-bottom: 1.4rem; }
+  .contact-links { gap: 0.6rem; }
+  .contact-links .btn { flex: 1 1 calc(50% - 0.6rem); }
+  .contact-links .btn-primary { flex-basis: 100%; }
+
+  .footer { padding: 1.75rem 0; }
+  .footer-inner { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+}

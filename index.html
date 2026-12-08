@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<!--
+  ================================================================
+   ZERO TO LIVE PORTFOLIO TEMPLATE
+   Peak Craft Informatics Community (PCIC), Hawassa University IoT
+  ================================================================
+
+   WHO THIS IS FOR
+   Any student from any department: engineering, architecture,
+   computing, health sciences, business, agriculture, law, arts...
+   You do NOT need to be a developer. If you can edit a sentence,
+   you can build this website.
+
+   ----------------------------------------------------------------
+   THE ONLY 4 RULES YOU NEED
+   ----------------------------------------------------------------
+   1. Change only the TEXT between the tags. Example:
+
+          <h3>Solar Charging Station</h3>
+              ^^^^^^^^^^^^^^^^^^^^^^
+              change only this part
+
+   2. Do not change anything inside < > brackets, such as
+      class="card". Those words connect the text to the design
+      file (style.css). If you change them, the styling breaks.
+
+   3. To REMOVE something, delete its whole block: everything from
+      its "START" note down to its matching "END" note.
+
+   4. To ADD another item (a project, a skill, a volunteering role),
+      copy a whole block from "START" to "END" and paste it right
+      below the original. Then change the text in the copy.
+
+   What is this grey text? It is a COMMENT: a note for you.
+   Comments never appear on your website, so you can leave them,
+   or delete them once you are done.
+
+   ----------------------------------------------------------------
+   PAGE MAP (top of the website to the bottom)
+   ----------------------------------------------------------------
+   EDIT 1    Browser tab title + link preview   (in <head>, below)
+   EDIT 2    Your initials in the top bar
+   EDIT 3-5  HERO: status badge, name, headline, quick facts card
+   EDIT 6-7  01 ABOUT ME
+   EDIT 8    02 SKILLS
+   EDIT 9-11 03 FEATURED WORK
+   EDIT 12   04 VOLUNTEERING
+   EDIT 13   05 EDUCATION & EXPERIENCE
+   EDIT 14   06 CONTACT
+   EDIT 15   FOOTER
+   COLORS    are in style.css, PART 1, at the very top of that file
+
+   JUMP AROUND: press Ctrl+F (Cmd+F on Mac) and type "EDIT 6"
+   to go straight to that step.
+
+   ----------------------------------------------------------------
+   SUGGESTED ORDER DURING THE WORKSHOP
+   ----------------------------------------------------------------
+   Round 1 (must do):  EDIT 1, 2, 4, 5, 6               -> commit #1
+   Round 2 (must do):  EDIT 8, 9, 14, 15                -> commit #2
+   Round 3 (must do):  Pick your colors in style.css (PART 1),
+                       then copy your --accent code into the
+                       "theme-color" line in index.html  -> commit #3
+   Round 4 (if time allows, or after the workshop):
+                       EDIT 3, 7, 10, 11, 12, 13        -> commit #4
+
+   Commit after every round with a clear message that says what
+   changed, for example:
+     #1 "Add my name, headline, and about section"
+     #2 "Add my skills, first project, and contact links"
+     #3 "Change site colors to Coffee Ceremony palette"
+
+   ----------------------------------------------------------------
+   BEFORE YOU SHARE YOUR LINK: REMOVE LEFTOVER SAMPLE CONTENT
+   ----------------------------------------------------------------
+   Anything you did not edit still shows Abebe Kebede's example
+   text, and visitors will think it is about YOU.
+   Before you post your link anywhere, scroll your live site from
+   top to bottom on your phone. For every block that still shows
+   sample text (often Work cards 2-3, Volunteering, or Education &
+   experience), do one of these:
+     - edit it with your own real details, or
+     - delete the whole block (from its START note to its END note).
+   If you delete a whole section, also delete its link in the top
+   navigation bar.
+   Quick check: open your LIVE site in the browser, press Ctrl+F
+   (on a phone: browser menu > "Find in page") and search for
+   "Abebe", "Solar", and "Red Cross". If anything you didn't write
+   turns up, it is sample content.
+
+   ----------------------------------------------------------------
+   SEE YOUR CHANGES
+   ----------------------------------------------------------------
+   After you commit, GitHub Pages needs a few minutes to update.
+   Then refresh https://YOUR-USERNAME.github.io
+   Always check it on a phone too: most people will open your
+   link from Telegram or LinkedIn on their phone.
+
+   ----------------------------------------------------------------
+   PRIVACY: THIS WEBSITE IS PUBLIC. ANYONE IN THE WORLD CAN SEE IT.
+   Never publish your phone number, dorm or room number, home
+   address, student ID, or national ID number.
+  ================================================================
+-->
+
+<!-- If you write your whole website in Amharic, change lang="en" to lang="am" -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- This line makes the site fit phone screens. Do not remove it. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ============================================================
+       EDIT 1: PAGE TITLE AND LINK PREVIEW
+       - <title> is the text on the browser tab.
+       - "description" is the summary Google shows.
+       - "og:" lines control the preview card when you share your
+         link on Telegram, LinkedIn, or Facebook.
+       Change the name and the sentence in all four lines.
+       ============================================================ -->
+  <title>Abebe Kebede | Student Portfolio</title>
+  <meta name="description" content="Abebe Kebede, 3rd-year Electrical Engineering student at Hawassa University Institute of Technology. Projects, volunteering, and skills." />
+  <meta property="og:title" content="Abebe Kebede | Student Portfolio" />
+  <meta property="og:description" content="3rd-year Electrical Engineering student at Hawassa University Institute of Technology." />
+
+  <!-- Optional: color of the phone browser's top bar. Use the same color as --accent in style.css -->
+  <meta name="theme-color" content="#4f46e5" />
+
+  <!-- Optional: the tiny icon on the browser tab. Swap the emoji between <text> and </text> for any emoji you like. -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+
+  <!-- Connects this page to the design file. Do not change. -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Hidden helper for keyboard and screen-reader users. Do not change. -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+
+  <!-- ============================================================
+       START: TOP NAVIGATION BAR
+       ------------------------------------------------------------
+       The bar that stays at the top while visitors scroll.
+       On laptops the links show in a row. On phones they hide
+       behind a "Menu" button that opens a dropdown list.
+
+       EDIT 2: Replace "AK" with your initials.
+
+       The menu links (About, Skills...) jump to sections further
+       down the page. If you delete a whole section, also delete
+       its link here, otherwise the link will lead nowhere.
+       ============================================================ -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="Back to top">AK<span class="brand-dot">.</span></a>
+
+      <!-- Phone-only menu button. Do not change. -->
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span class="menu-icon" aria-hidden="true"></span>
+        Menu
+      </button>
+
+      <div class="nav-links" id="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#work">Work</a>
+        <a href="#volunteering">Volunteering</a>
+        <a href="#experience">Experience</a>
+        <a class="nav-cta" href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+  <!-- END: TOP NAVIGATION BAR -->
+
+
+  <main id="main">
+
+    <!-- ============================================================
+         START: HERO (the first thing visitors see)
+         ------------------------------------------------------------
+         Left side: status badge, your name, one-line headline,
+         and two buttons. Right side: a card with quick facts.
+         ============================================================ -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-text">
+
+          <!-- EDIT 3 (optional): STATUS BADGE
+               What are you looking for right now? Ideas:
+               "Open to internships", "Seeking volunteering opportunities",
+               "Applying for scholarships", "Looking for project partners".
+               Don't want a badge? Delete this whole <p> line. -->
+          <p class="status"><span class="status-dot" aria-hidden="true"></span>Open to internships and volunteering</p>
+
+          <!-- EDIT 4: YOUR NAME AND HEADLINE
+               Headline formula: [year] [department] student + [what you
+               care about or are building]. Examples:
+               - "4th-year Architecture student designing affordable, climate-friendly housing."
+               - "2nd-year Civil Engineering student interested in safe rural roads and bridges."
+               - "3rd-year Information Systems student building tools that save people time."
+               - "Public Health student passionate about community health education." -->
+          <h1>Hi, I'm <span class="highlight">Abebe Kebede</span></h1>
+          <p class="tagline">
+            3rd-year Electrical Engineering student building low-cost renewable energy solutions for Ethiopian communities.
+          </p>
+
+          <!-- These two buttons scroll to sections below. No need to change them. -->
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#work">See my work</a>
+            <a class="btn btn-ghost" href="#contact">Get in touch</a>
+          </div>
+        </div>
+
+        <!-- EDIT 5: QUICK FACTS CARD
+             - Replace "AK" in the circle with your initials.
+             - Change the text inside <dt> (the label) and <dd> (your answer).
+             - Each fact is one <div>...</div> line. Copy a line to add a
+               fact (for example "Interests" or "Graduating"), or delete one.
+             - Languages: list all you speak, for example
+               "Amharic, Afaan Oromo, Sidaamu Afoo, English".
+
+             OPTIONAL PHOTO instead of initials:
+             1. Upload a photo named photo.jpg to your repository.
+                Keep it small (under 200 KB) so the site loads fast on slow internet.
+             2. Replace the line  <div class="avatar" aria-hidden="true">AK</div>
+                with             <img class="avatar" src="photo.jpg" alt="Photo of Abebe Kebede" /> -->
+        <aside class="profile-card" aria-label="Quick facts">
+          <div class="avatar" aria-hidden="true">AK</div>
+          <dl class="facts">
+            <div><dt>Department</dt><dd>Electrical Engineering</dd></div>
+            <div><dt>Year</dt><dd>3rd year</dd></div>
+            <div><dt>Based in</dt><dd>Hawassa, Ethiopia</dd></div>
+            <div><dt>Languages</dt><dd>Amharic, English</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+    <!-- END: HERO -->
+
+
+    <div class="container">
+
+      <!-- ============================================================
+           START: 01 ABOUT ME
+           ------------------------------------------------------------
+           A short introduction in your own words, plus three things
+           you focus on.
+           ============================================================ -->
+      <section id="about" class="section">
+        <div class="section-head">
+          <span class="section-num">01</span>
+          <h2>About me</h2>
+        </div>
+
+        <div class="about-grid">
+          <!-- EDIT 6: 2-3 sentences. Answer these questions:
+               What do you study? What problems do you care about?
+               What are you looking for next (internship, research,
+               scholarship, volunteering)? -->
+          <p class="lead">
+            I'm an undergraduate at Hawassa University Institute of Technology who enjoys turning classroom theory into things people can actually use. Outside class, I volunteer on campus, work with student teams, and prepare for hands-on industry internships.
+          </p>
+
+          <!-- EDIT 7 (optional): THREE FOCUS AREAS
+               For each item, change the emoji, the title (<h3>), and the
+               short sentence (<p>). Emoji ideas by field:
+               🏗️ construction  📐 design  🌱 agriculture  🩺 health
+               📊 data  💼 business  ⚖️ law  🎨 art  💻 software  🔬 research -->
+          <ul class="focus-list">
+            <!-- START: focus item -->
+            <li class="focus-item">
+              <span class="focus-icon" aria-hidden="true">⚡</span>
+              <div>
+                <h3>Renewable energy</h3>
+                <p>Solar sizing, load analysis, and off-grid power.</p>
+              </div>
+            </li>
+            <!-- END: focus item -->
+
+            <!-- START: focus item -->
+            <li class="focus-item">
+              <span class="focus-icon" aria-hidden="true">🛠️</span>
+              <div>
+                <h3>Hands-on prototyping</h3>
+                <p>Turning designs on paper into working builds.</p>
+              </div>
+            </li>
+            <!-- END: focus item -->
+
+            <!-- START: focus item -->
+            <li class="focus-item">
+              <span class="focus-icon" aria-hidden="true">🤝</span>
+              <div>
+                <h3>Community impact</h3>
+                <p>Volunteering and solving real problems with teams.</p>
+              </div>
+            </li>
+            <!-- END: focus item -->
+          </ul>
+        </div>
+      </section>
+      <!-- END: 01 ABOUT ME -->
+
+
+      <!-- ============================================================
+           START: 02 SKILLS
+           ------------------------------------------------------------
+           EDIT 8: Each <li>...</li> line is one skill bubble.
+           Change the words, delete lines, or copy a line to add more.
+           4-8 skills per group looks best.
+
+           You can rename the two group titles (<h3>) too. Examples:
+           "Technical" / "Software" / "Lab skills" / "Design tools"
+           "People skills" / "Languages" / "Leadership"
+
+           Skill ideas by field:
+           - Civil/Construction: AutoCAD, Surveying, Structural analysis, Site supervision
+           - Architecture: SketchUp, Revit, Model making, Hand sketching
+           - Mechanical: SolidWorks, Workshop safety, Thermodynamics, Technical drawing
+           - Health: First aid, Health education, Data collection, Patient communication
+           - Business/Economics: Excel, Market research, Bookkeeping, Presentation
+           - Computing: Python, HTML & CSS, SQL, Git & GitHub
+           - Everyone: Teamwork, Public speaking, Report writing, Event organizing
+           ============================================================ -->
+      <section id="skills" class="section">
+        <div class="section-head">
+          <span class="section-num">02</span>
+          <h2>Skills &amp; tools</h2>
+        </div>
+
+        <div class="skills-grid">
+          <!-- START: skill group -->
+          <div class="skill-group">
+            <h3>Technical</h3>
+            <ul class="chips">
+              <li>Circuit Design</li>
+              <li>AutoCAD</li>
+              <li>MATLAB</li>
+              <li>Solar System Sizing</li>
+              <li>Microsoft Excel</li>
+            </ul>
+          </div>
+          <!-- END: skill group -->
+
+          <!-- START: skill group -->
+          <div class="skill-group">
+            <h3>People &amp; teamwork</h3>
+            <ul class="chips">
+              <li>Team Leadership</li>
+              <li>Report Writing</li>
+              <li>Public Speaking</li>
+              <li>Tutoring</li>
+              <li>Event Organizing</li>
+            </ul>
+          </div>
+          <!-- END: skill group -->
+        </div>
+      </section>
+      <!-- END: 02 SKILLS -->
+
+
+      <!-- ============================================================
+           START: 03 FEATURED WORK
+           ------------------------------------------------------------
+           Your best work. It does NOT have to be code. Good examples:
+           - Engineering: a lab report, design calculation, prototype, drawing
+           - Architecture: a building design, scale model, site analysis
+           - Health: a research poster, community health survey
+           - Business: a business plan, market survey, case study
+           - Design/Arts: a poster series, branding, photography
+           - Anyone: an event you organized, a competition entry,
+             a class presentation you are proud of
+
+           Each card has: emoji, label + year, title, description,
+           tags (skills used), and a link at the bottom.
+
+           ABOUT THE LINK: point it to proof of your work, such as
+           - a Google Drive PDF (set sharing to "Anyone with the link can view")
+           - a GitHub repository, YouTube video, or Behance page
+           No link yet? Keep href="#contact" and the button will
+           take visitors to your contact section instead.
+           ============================================================ -->
+      <section id="work" class="section">
+        <div class="section-head">
+          <span class="section-num">03</span>
+          <h2>Featured work</h2>
+        </div>
+
+        <div class="projects-grid">
+
+          <!-- START: work card 1 -->
+          <!-- EDIT 9: Your best piece of work -->
+          <article class="card">
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true">☀️</span>
+              <span class="card-meta">Design project · 2026</span>
+            </div>
+            <h3>Solar-Powered Campus Phone Charging Station</h3>
+            <p>Designed a low-cost solar charging station for student study areas, including load calculations, battery sizing, and circuit protection.</p>
+            <ul class="tags" aria-label="Skills used">
+              <li>Solar PV</li>
+              <li>Battery sizing</li>
+              <li>AutoCAD</li>
+            </ul>
+            <a class="card-link" href="#contact">Ask me about this project <span aria-hidden="true">→</span></a>
+          </article>
+          <!-- END: work card 1 -->
+
+          <!-- START: work card 2 -->
+          <!-- EDIT 10 (optional): A second piece of work, or delete this block -->
+          <article class="card">
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true">📊</span>
+              <span class="card-meta">Course report · 2025</span>
+            </div>
+            <h3>Energy Use Survey of Two Campus Dormitories</h3>
+            <p>Measured and compared electricity use in two dormitory blocks and recommended three low-cost ways to cut waste.</p>
+            <ul class="tags" aria-label="Skills used">
+              <li>Data collection</li>
+              <li>Excel</li>
+              <li>Report writing</li>
+            </ul>
+            <a class="card-link" href="#contact">Request the report <span aria-hidden="true">→</span></a>
+          </article>
+          <!-- END: work card 2 -->
+
+          <!-- START: work card 3 -->
+          <!-- EDIT 11 (optional): Something you are working on right now, or delete this block.
+               The dashed border and "In progress" badge show it isn't finished yet. -->
+          <article class="card card-progress">
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true">🔬</span>
+              <span class="badge">In progress</span>
+            </div>
+            <h3>Arduino Solar Panel Monitor</h3>
+            <p>Learning to record a small solar panel's voltage and current with an Arduino, then chart the readings over a week.</p>
+            <ul class="tags" aria-label="Skills used">
+              <li>Arduino</li>
+              <li>Sensors</li>
+              <li>Data charts</li>
+            </ul>
+            <a class="card-link" href="#contact">Want to collaborate? <span aria-hidden="true">→</span></a>
+          </article>
+          <!-- END: work card 3 -->
+
+        </div>
+      </section>
+      <!-- END: 03 FEATURED WORK -->
+
+
+      <!-- ============================================================
+           START: 04 VOLUNTEERING
+           ------------------------------------------------------------
+           Unpaid work where you helped people or your community.
+           Scholarship committees and employers value this as much
+           as projects, so please don't skip it.
+
+           Ideas: tutoring classmates, Red Cross or blood donation
+           drives, Green Legacy tree planting, clean-up campaigns,
+           guiding new students during orientation week, student
+           union work, mentoring in PCIC or another club, youth or
+           faith-based community groups, health awareness campaigns,
+           teaching at a local school, helping at a public event.
+
+           EDIT 12: In each card change the emoji, role (<h3>),
+           organization (class="org"), dates (class="when"),
+           description, and IMPACT line.
+
+           THE IMPACT LINE: a number makes your work feel real.
+           Put the number inside <strong>...</strong>, for example
+           <strong>40+</strong> students tutored
+           <strong>300</strong> seedlings planted
+           No number? Delete the whole <p class="impact">...</p> line.
+
+           No volunteering yet? Keep one card describing something
+           you helped with informally (helping classmates study counts),
+           or delete this whole section AND its "Volunteering" link
+           in the top navigation bar.
+           ============================================================ -->
+      <section id="volunteering" class="section">
+        <div class="section-head">
+          <span class="section-num">04</span>
+          <h2>Volunteering</h2>
+        </div>
+
+        <div class="volunteer-grid">
+
+          <!-- START: volunteering card -->
+          <article class="volunteer-card">
+            <div class="volunteer-head">
+              <span class="card-icon" aria-hidden="true">📚</span>
+              <div>
+                <h3>Peer Tutor, First-Year Physics &amp; Maths</h3>
+                <p class="org">Faculty study groups</p>
+                <p class="when">2025 - Present</p>
+              </div>
+            </div>
+            <p>Run weekly evening study sessions that help first-year students prepare for their exams.</p>
+            <p class="impact"><strong>40+</strong> students tutored</p>
+          </article>
+          <!-- END: volunteering card -->
+
+          <!-- START: volunteering card -->
+          <article class="volunteer-card">
+            <div class="volunteer-head">
+              <span class="card-icon" aria-hidden="true">🌳</span>
+              <div>
+                <h3>Tree Planting Volunteer</h3>
+                <p class="org">Green Legacy campaign, Hawassa</p>
+                <p class="when">2025</p>
+              </div>
+            </div>
+            <p>Organized a team of classmates to plant and water seedlings around campus during the rainy season.</p>
+            <p class="impact"><strong>300</strong> seedlings planted</p>
+          </article>
+          <!-- END: volunteering card -->
+
+          <!-- START: volunteering card -->
+          <article class="volunteer-card">
+            <div class="volunteer-head">
+              <span class="card-icon" aria-hidden="true">❤️</span>
+              <div>
+                <h3>Blood Drive Helper</h3>
+                <p class="org">Ethiopian Red Cross Society</p>
+                <p class="when">2024 - 2025</p>
+              </div>
+            </div>
+            <p>Registered donors and guided first-time donors through the process during campus donation days.</p>
+            <p class="impact"><strong>3</strong> campus drives supported</p>
+          </article>
+          <!-- END: volunteering card -->
+
+        </div>
+      </section>
+      <!-- END: 04 VOLUNTEERING -->
+
+
+      <!-- ============================================================
+           START: 05 EDUCATION & EXPERIENCE
+           ------------------------------------------------------------
+           A timeline of your milestones. Put the NEWEST at the top.
+
+           EDIT 13: For each <li> block change:
+           - the year
+           - the small type label (Education, Internship, Leadership,
+             Award, Club, Competition, Training, Certificate...)
+           - the title (<h3>) and the one-line description (<p>)
+
+           Copy a whole block from START to END to add another milestone.
+           ============================================================ -->
+      <section id="experience" class="section">
+        <div class="section-head">
+          <span class="section-num">05</span>
+          <h2>Education &amp; experience</h2>
+        </div>
+
+        <ol class="timeline">
+          <!-- START: timeline item -->
+          <li>
+            <div class="timeline-meta">
+              <span class="timeline-date">2026</span>
+              <span class="timeline-type">Club</span>
+            </div>
+            <h3>Member, Peak Craft Informatics Community (PCIC)</h3>
+            <p>Joined PCIC and built this website at the Zero to Live workshop.</p>
+          </li>
+          <!-- END: timeline item -->
+
+          <!-- START: timeline item -->
+          <li>
+            <div class="timeline-meta">
+              <span class="timeline-date">2025</span>
+              <span class="timeline-type">Internship</span>
+            </div>
+            <h3>Summer Intern, Local Solar Installation Company</h3>
+            <p>Assisted technicians with rooftop solar installations and customer load surveys.</p>
+          </li>
+          <!-- END: timeline item -->
+
+          <!-- START: timeline item -->
+          <li>
+            <div class="timeline-meta">
+              <span class="timeline-date">2024</span>
+              <span class="timeline-type">Education</span>
+            </div>
+            <h3>B.Sc. in Electrical Engineering (in progress)</h3>
+            <p>Hawassa University Institute of Technology.</p>
+          </li>
+          <!-- END: timeline item -->
+        </ol>
+      </section>
+      <!-- END: 05 EDUCATION & EXPERIENCE -->
+
+
+      <!-- ============================================================
+           START: 06 CONTACT
+           ------------------------------------------------------------
+           EDIT 14: Change the invitation sentence, then put your own
+           addresses in the buttons:
+           - Email:    keep "mailto:" and change only the address after it
+           - LinkedIn: your profile link (linkedin.com/in/...)
+           - GitHub:   https://github.com/YOUR-USERNAME
+
+           Delete any button you don't need. To add one, copy a whole
+           <a ...>...</a> line. Other useful buttons:
+           - Telegram:  <a class="btn btn-ghost" href="https://t.me/YOUR-USERNAME">Telegram</a>
+             (first set Telegram > Settings > Privacy > Phone Number to "Nobody")
+           - Designers: a Behance or Dribbble profile link
+           - Researchers: a Google Scholar or ResearchGate profile link
+
+           PRIVACY: do NOT add your phone number, dorm, or room number.
+           ============================================================ -->
+      <section id="contact" class="section">
+        <div class="contact-card">
+          <span class="section-num">06</span>
+          <h2>Let's work together</h2>
+          <p>
+            Open to internships, volunteering, research assistance, and campus project collaborations. Email is the fastest way to reach me.
+          </p>
+
+          <div class="contact-links">
+            <a class="btn btn-primary" href="mailto:yourname@example.com">Email me</a>
+            <a class="btn btn-ghost" href="https://linkedin.com/in/your-username" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="btn btn-ghost" href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+      </section>
+      <!-- END: 06 CONTACT -->
+
+    </div>
+  </main>
+
+
+  <!-- ============================================================
+       START: FOOTER
+       EDIT 15: Replace "Abebe Kebede" with your name.
+       ============================================================ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Abebe Kebede · Built at the PCIC <strong>Zero to Live</strong> workshop</p>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+  <!-- END: FOOTER -->
+
+
+  <!-- ============================================================
+       PHONE MENU SCRIPT: opens and closes the "Menu" dropdown on
+       phones. You do not need to read or change anything here.
+       ============================================================ -->
+  <script>
+    const header = document.querySelector(".site-header");
+    const menuButton = document.querySelector(".menu-toggle");
+
+    function setMenu(open) {
+      header.classList.toggle("menu-open", open);
+      menuButton.setAttribute("aria-expanded", open);
+    }
+
+    menuButton.addEventListener("click", () => setMenu(!header.classList.contains("menu-open")));
+    document.querySelectorAll(".nav-links a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape") setMenu(false); });
+  </script>
+</body>
+</html>
